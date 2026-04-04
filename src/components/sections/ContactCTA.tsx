@@ -14,7 +14,7 @@ declare global {
 export function ContactCTA() {
   const interestOptions = [
     { value: "buchenalli", label: "Buchenalli" },
-    { value: "hallikhed", label: "Hallikhed K" },
+    { value: "hallikhed", label: "Hallikhed" },
     { value: "both", label: "Both Properties" },
   ] as const;
   const [formData, setFormData] = useState<LeadPayload>({
@@ -22,6 +22,7 @@ export function ContactCTA() {
     phone: "",
     interest: "both",
     preferredVisitDay: "",
+    website: "",
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -81,6 +82,7 @@ export function ContactCTA() {
         phone: "",
         interest: "both",
         preferredVisitDay: "",
+        website: "",
       });
     } catch (error) {
       setStatus({
@@ -94,7 +96,7 @@ export function ContactCTA() {
   };
 
   return (
-    <section id="contact" className="section-card cta-panel p-8 md:p-10">
+    <section id="contact" className="section-card cta-panel p-4 md:p-10">
       <p className="vintage-label">Private visits</p>
       <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
         Plan your site visit with Zenith
@@ -184,6 +186,20 @@ export function ContactCTA() {
           placeholder="Preferred site visit day"
           required
           className="input-field"
+        />
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={formData.website ?? ""}
+          onChange={(event) =>
+            setFormData((prev) => ({
+              ...prev,
+              website: event.target.value,
+            }))
+          }
+          className="hidden"
         />
         <button
           type="submit"

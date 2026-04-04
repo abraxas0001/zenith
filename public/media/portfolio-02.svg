@@ -1,0 +1,14 @@
+<svg width="900" height="900" viewBox="0 0 900 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="900" fill="#091220"/>
+  <rect width="900" height="900" fill="url(#paint0_radial)"/>
+  <path d="M0 596L150 564L300 582L450 552L600 570L750 548L900 560V900H0V596Z" fill="#1A3859"/>
+  <path d="M0 672L150 650L300 662L450 640L600 652L750 634L900 642V900H0V672Z" fill="#2D5B84"/>
+  <ellipse cx="520" cy="238" rx="188" ry="96" fill="#223E61" fill-opacity="0.8"/>
+  <ellipse cx="520" cy="238" rx="102" ry="50" fill="#9ED2F2" fill-opacity="0.72"/>
+  <defs>
+    <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(430 260) rotate(90) scale(560 670)">
+      <stop stop-color="#1B3457"/>
+      <stop offset="1" stop-color="#070D16"/>
+    </radialGradient>
+  </defs>
+</svg>

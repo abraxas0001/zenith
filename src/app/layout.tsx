@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cinzel, Libre_Baskerville } from "next/font/google";
+import { Compass, FileText, Home, Info, Mail, MapPinned } from "lucide-react";
 import Link from "next/link";
 import { AnalyticsAndHeatmap } from "@/components/infra/AnalyticsAndHeatmap";
 import "./globals.css";
@@ -70,30 +71,38 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${cinzel.variable} ${libre.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
     >
-      <body className="min-h-full bg-background text-foreground">
+      {/* suppressHydrationWarning: extensions (e.g. Grammarly) inject attributes on <body> before React hydrates */}
+      <body className="min-h-full bg-background text-foreground" suppressHydrationWarning>
         <header className="site-header sticky top-0 z-30">
-          <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 md:px-6">
+          <div className="mx-auto flex w-full max-w-[min(100vw,1600px)] items-center justify-between gap-2 px-3 py-2 md:px-8 md:py-3">
             <Link href="/" className="brand-mark">
               <span className="display-font">Zenith Estates</span>
               <span>Farmsteads & Homesteads</span>
             </Link>
             <nav className="nav-links">
-              <Link href="/" className="nav-link">
+              <Link href="/" className="nav-link hidden sm:inline">
                 Home
               </Link>
-              <Link href="/projects" className="nav-link">
+              <Link href="/projects" className="nav-link hidden sm:inline">
                 Projects
               </Link>
-              <Link href="/about" className="nav-link hidden sm:inline">
+              <Link href="/nimz" className="nav-link hidden sm:inline">
+                NIMZ
+              </Link>
+              <Link href="/connectivity" className="nav-link hidden sm:inline">
+                Map
+              </Link>
+              <Link href="/about" className="nav-link hidden md:inline">
                 About
               </Link>
-              <Link href="/contact" className="nav-link">
+              <Link href="/contact" className="nav-link hidden sm:inline">
                 Contact
               </Link>
               <Link
                 href="/#contact"
-                className="btn btn-primary btn-sm"
+                className="btn btn-primary btn-sm whitespace-nowrap px-4 py-2"
               >
                 Book Visit
               </Link>
@@ -101,6 +110,26 @@ export default function RootLayout({
           </div>
         </header>
         {children}
+        <div className="mobile-cta-bar">
+          <Link href="/" className="mobile-cta-btn secondary" aria-label="Home">
+            <Home aria-hidden />
+          </Link>
+          <Link href="/projects" className="mobile-cta-btn secondary" aria-label="Projects">
+            <Compass aria-hidden />
+          </Link>
+          <Link href="/nimz" className="mobile-cta-btn secondary" aria-label="NIMZ">
+            <FileText aria-hidden />
+          </Link>
+          <Link href="/connectivity" className="mobile-cta-btn secondary" aria-label="Map">
+            <MapPinned aria-hidden />
+          </Link>
+          <Link href="/about" className="mobile-cta-btn secondary" aria-label="About">
+            <Info aria-hidden />
+          </Link>
+          <Link href="/contact" className="mobile-cta-btn secondary" aria-label="Contact">
+            <Mail aria-hidden />
+          </Link>
+        </div>
         <AnalyticsAndHeatmap />
       </body>
     </html>

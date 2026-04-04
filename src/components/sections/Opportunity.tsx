@@ -2,7 +2,7 @@ import { siteContent } from "@/data/siteContent";
 
 export function Opportunity() {
   return (
-    <section className="section-card p-8">
+    <section className="section-card p-4 md:p-8">
       <p className="vintage-label">Market context</p>
       <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
         {siteContent.opportunity.title}

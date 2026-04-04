@@ -1,0 +1,15 @@
+<svg width="1400" height="900" viewBox="0 0 1400 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="900" fill="#0D1525"/>
+  <rect width="1400" height="900" fill="url(#paint0_linear)"/>
+  <path d="M0 630L200 590L400 610L600 565L800 590L1000 550L1200 578L1400 540V900H0V630Z" fill="#1A3D59"/>
+  <path d="M0 708L200 675L400 690L600 660L800 680L1000 650L1200 664L1400 640V900H0V708Z" fill="#2B5E7A"/>
+  <path d="M0 782L220 756L440 772L660 744L880 760L1100 734L1320 746L1400 736V900H0V782Z" fill="#4A7C99"/>
+  <rect x="492" y="430" width="560" height="40" rx="20" fill="#F5C476" fill-opacity="0.8"/>
+  <circle cx="360" cy="270" r="90" fill="#F2C891" fill-opacity="0.85"/>
+  <defs>
+    <linearGradient id="paint0_linear" x1="700" y1="0" x2="700" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#192B46"/>
+      <stop offset="1" stop-color="#0B131F"/>
+    </linearGradient>
+  </defs>
+</svg>

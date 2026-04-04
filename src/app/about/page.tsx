@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { WhyZenith } from "@/components/sections/WhyZenith";
 import { siteContent } from "@/data/siteContent";
 
 export const metadata: Metadata = {
@@ -15,8 +16,8 @@ export default function AboutPage() {
   const { about } = siteContent;
 
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 md:px-6 md:py-10">
-      <section className="section-card gradient-accent p-8">
+    <main className="page-main mx-auto w-full max-w-6xl space-y-5 px-3 py-5 sm:px-4 md:space-y-6 md:px-6 md:py-8">
+      <section className="section-card gradient-accent p-4 md:p-8">
         <p className="vintage-label">About Zenith</p>
         <h1 className="display-font mt-3 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
           {about.headline}
@@ -24,9 +25,26 @@ export default function AboutPage() {
         <p className="mt-3 max-w-3xl text-muted">{about.summary}</p>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
+      <section className="grid gap-4 md:grid-cols-2">
+        <article className="section-card p-4 md:p-6">
+          <p className="vintage-label">Vision</p>
+          <p className="mt-3 text-sm text-muted">{about.vision}</p>
+        </article>
+        <article className="section-card p-4 md:p-6">
+          <p className="vintage-label">Mission</p>
+          <p className="mt-3 text-sm text-muted">{about.mission}</p>
+        </article>
+      </section>
+
+      <p className="text-center text-sm text-muted">
+        <Link href="/nimz" className="accent-link">
+          NIMZ investment context →
+        </Link>
+      </p>
+
+      <section className="grid gap-3 md:grid-cols-3 md:gap-4">
         {about.pillars.map((pillar) => (
-          <article key={pillar.title} className="estate-card p-6">
+          <article key={pillar.title} className="estate-card p-4 md:p-6">
             <h2 className="text-lg font-semibold text-foreground">
               {pillar.title}
             </h2>
@@ -35,7 +53,9 @@ export default function AboutPage() {
         ))}
       </section>
 
-      <section className="section-card p-8">
+      <WhyZenith />
+
+      <section className="section-card p-4 md:p-8">
         <p className="vintage-label">The process</p>
         <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight text-foreground">
           How we work
@@ -57,7 +77,7 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section className="section-card p-8">
+      <section className="section-card p-4 md:p-8">
         <p className="vintage-label">Due diligence</p>
         <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight text-foreground">
           Due diligence focus
@@ -71,7 +91,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="section-card cta-panel p-8">
+      <section className="section-card cta-panel p-4 md:p-8">
         <p className="vintage-label">Next steps</p>
         <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight">
           Plan a site visit
@@ -83,7 +103,7 @@ export default function AboutPage() {
           <Link href="/contact" className="btn btn-light">
             Schedule a visit
           </Link>
-          <Link href="/#brochures" className="btn btn-outline-light">
+          <Link href="/projects#brochures" className="btn btn-outline-light">
             View brochures
           </Link>
         </div>

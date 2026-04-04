@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AdaptiveMediaGrid } from "@/components/ui/AdaptiveMediaGrid";
+import { EmbeddedGoogleMap } from "@/components/ui/EmbeddedGoogleMap";
+import { nimzContent } from "@/data/nimzContent";
 import { siteContent } from "@/data/siteContent";
+import { buildPropertySiteMedia, resolveDriveFolderUrl } from "@/lib/property-site-media";
 
 type PropertyPageProps = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateMetadata({ params }: PropertyPageProps): Promise<Metadata> {
-  const property = siteContent.properties.find((item) => item.id === params.slug);
+  const { slug } = await params;
+  const property = siteContent.properties.find((item) => item.id === slug);
 
   if (!property) {
     return {
@@ -23,15 +28,32 @@ export async function generateMetadata({ params }: PropertyPageProps): Promise<M
     alternates: {
       canonical: `/property/${property.id}`,
     },
+    openGraph: property.shareImage
+      ? {
+          images: [{ url: property.shareImage }],
+        }
+      : undefined,
   };
 }
 
-export default function PropertyDetailPage({ params }: PropertyPageProps) {
-  const property = siteContent.properties.find((item) => item.id === params.slug);
+export default async function PropertyDetailPage({ params }: PropertyPageProps) {
+  const { slug } = await params;
+  const property = siteContent.properties.find((item) => item.id === slug);
 
   if (!property) {
     notFound();
   }
+
+  const driveFolderUrl = resolveDriveFolderUrl(property);
+  const fullSiteMedia = buildPropertySiteMedia(property);
+  const isClipsOnlySiteMedia = property.id === "buchenalli";
+  const siteMediaItems = isClipsOnlySiteMedia ? (property.clips ?? []) : fullSiteMedia.items;
+  const imageFallbacks = isClipsOnlySiteMedia
+    ? siteMediaItems.map(() => undefined)
+    : fullSiteMedia.imageFallbacks;
+  const videoPosters = isClipsOnlySiteMedia
+    ? siteMediaItems.map(() => property.shareImage)
+    : fullSiteMedia.videoPosters;
 
   const additionalProperty = [
     {
@@ -69,7 +91,7 @@ export default function PropertyDetailPage({ params }: PropertyPageProps) {
   };
 
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 md:px-6 md:py-10">
+    <main className="page-main mx-auto w-full max-w-[min(100vw,1600px)] space-y-8 px-4 py-6 sm:px-6 md:px-8 md:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -145,6 +167,43 @@ export default function PropertyDetailPage({ params }: PropertyPageProps) {
         </article>
       </section>
 
+      {property.id === "buchenalli" ? (
+        <section className="section-card p-6">
+          <p className="vintage-label">NIMZ corridor</p>
+          <h2 className="display-font mt-3 text-lg font-semibold text-foreground">
+            Key distances (approx.)
+          </h2>
+          <p className="mt-2 text-xs text-muted">
+            Indicative road distances for orientation; verify on map and site visit.{" "}
+            <Link href="/nimz" className="accent-link">
+              Full NIMZ context
+            </Link>
+          </p>
+          <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
+            <table className="w-full min-w-[260px] text-left text-sm">
+              <thead className="border-b border-white/10 bg-black/20 text-xs uppercase tracking-wide text-muted">
+                <tr>
+                  <th scope="col" className="px-3 py-2 font-medium">
+                    Place
+                  </th>
+                  <th scope="col" className="px-3 py-2 font-medium">
+                    km
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {nimzContent.buchenalliDistances.map((row) => (
+                  <tr key={row.label} className="border-b border-white/5 text-muted">
+                    <td className="px-3 py-2.5 text-foreground">{row.label}</td>
+                    <td className="px-3 py-2.5 font-semibold text-foreground">{row.km}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+
       <section className="grid gap-4 md:grid-cols-2">
         <article className="section-card p-6">
           <p className="vintage-label">Location</p>
@@ -186,31 +245,62 @@ export default function PropertyDetailPage({ params }: PropertyPageProps) {
         )}
       </section>
 
-      <section className="section-card p-6">
-        <p className="vintage-label">Map and media</p>
-        <h2 className="display-font mt-3 text-lg font-semibold text-foreground">Preview assets</h2>
-        <p className="mt-2 text-sm text-muted">
-          Use the location pin and media folder to review access roads, terrain,
-          and plot context before booking a visit.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-3">
+      <section id="location-map" className="scroll-mt-24 space-y-3">
+        <div>
+          <p className="vintage-label">Location</p>
+          <h2 className="display-font mt-2 text-xl font-semibold text-foreground md:text-2xl">
+            On the map
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm text-muted">
+            Pinch, zoom, and switch to satellite in the corner — same area as site visits.
+          </p>
+        </div>
+        <EmbeddedGoogleMap title={`${property.name} on Google Maps`} src={property.mapEmbedUrl} />
+        <div className="flex flex-wrap gap-3 pt-1">
           <a
             href={property.locationUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-outline"
+            className="btn btn-outline btn-sm"
           >
-            Open location
-          </a>
-          <a
-            href={property.mediaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary"
-          >
-            Photos and videos
+            Open in Google Maps
           </a>
         </div>
+      </section>
+
+      <section id="site-media" className="section-card scroll-mt-24 p-6 md:p-8">
+        <p className="vintage-label">Site media</p>
+        <h2 className="display-font mt-3 text-lg font-semibold text-foreground md:text-xl">
+          {isClipsOnlySiteMedia ? "Clips" : "Photos & clips"}
+        </h2>
+        <p className="mt-2 text-sm text-muted">
+          {isClipsOnlySiteMedia
+            ? "This section is clips-only for Buchenalli at your request. Use Drive for full folder media."
+            : "Pics and walkthrough clips load in-page. Use Drive for the full original folder (high-res and extras)."}
+        </p>
+        <div className="mt-5 w-full min-w-0">
+          <AdaptiveMediaGrid
+            key={property.id}
+            items={siteMediaItems}
+            altPrefix={property.name}
+            className="min-w-0"
+            density="compact"
+            imageFallbacks={imageFallbacks}
+            videoPosters={videoPosters}
+          />
+        </div>
+        {driveFolderUrl ? (
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href={driveFolderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
+              Drive link
+            </a>
+          </div>
+        ) : null}
       </section>
 
       <section className="section-card cta-panel p-6">
