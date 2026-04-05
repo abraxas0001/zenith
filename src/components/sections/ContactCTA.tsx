@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ZenithLocaleHeadline } from "@/components/brand/ZenithLocaleHeadline";
 import { siteContent } from "@/data/siteContent";
 import type { LeadPayload } from "@/lib/leadSchema";
 
@@ -101,6 +102,12 @@ export function ContactCTA() {
       <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
         Plan your site visit with Zenith
       </h2>
+      <ZenithLocaleHeadline
+        left="Buchenalli"
+        right="Hallikhed"
+        as="p"
+        className="mt-2 text-[clamp(1.05rem,3vw,1.55rem)]"
+      />
       <p className="mt-2 max-w-2xl text-sm text-amber-100/80">
         {siteContent.contact.note}
       </p>

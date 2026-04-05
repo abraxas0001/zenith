@@ -21,7 +21,7 @@ export default function ContactPage() {
         <h1 className="display-font mt-3 text-3xl font-bold tracking-tight text-foreground">
           Contact Zenith
         </h1>
-        <p className="mt-2 text-muted">
+        <p className="mt-2 text-muted-foreground">
           Reach us to schedule a site visit or request full project details.
         </p>
       </section>
@@ -30,7 +30,7 @@ export default function ContactPage() {
         <h2 className="display-font mt-3 text-xl font-semibold text-foreground md:text-2xl">
           Scan or click
         </h2>
-        <p className="mt-2 text-sm text-muted">
+        <p className="mt-2 text-sm text-muted-foreground">
           Same destination as our primary chat line — open WhatsApp on your phone or desktop.
         </p>
         <div className="mt-5 flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:gap-8">
@@ -44,7 +44,7 @@ export default function ContactPage() {
                 className="h-full w-full object-contain"
               />
             </div>
-            <figcaption className="mt-2 text-xs text-muted">
+            <figcaption className="mt-2 text-xs text-muted-foreground">
               <a
                 href="https://wa.me/917995248886"
                 target="_blank"
@@ -55,7 +55,7 @@ export default function ContactPage() {
               </a>
             </figcaption>
           </figure>
-          <div className="flex flex-1 flex-col gap-3 text-sm text-muted">
+          <div className="flex flex-1 flex-col gap-3 text-sm text-muted-foreground">
             <p>
               Prefer the full story first?{" "}
               <Link href="/nimz" className="accent-link">

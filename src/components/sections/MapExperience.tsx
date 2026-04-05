@@ -1,5 +1,6 @@
 "use client";
 
+import { ZenithLocaleHeadline } from "@/components/brand/ZenithLocaleHeadline";
 import { siteContent } from "@/data/siteContent";
 import { CorridorReliefMap } from "@/components/sections/CorridorReliefMap";
 
@@ -8,10 +9,16 @@ export function MapExperience() {
     <section className="w-full space-y-4 md:space-y-6">
       <div>
         <p className="vintage-label text-[0.62rem] md:text-[0.68rem]">Connectivity</p>
+        <ZenithLocaleHeadline
+          left="Buchenalli"
+          right="Hallikhed"
+          as="p"
+          className="mt-2 text-[clamp(1.2rem,3.8vw,2rem)] md:mt-2.5"
+        />
         <h2 className="display-font mt-2 text-xl font-semibold tracking-tight text-foreground md:mt-3 md:text-3xl lg:text-4xl">
           {siteContent.mapStory.title}
         </h2>
-        <p className="mt-2 max-w-3xl text-sm text-muted md:text-base">{siteContent.mapStory.subtitle}</p>
+        <p className="mt-2 max-w-3xl text-sm text-muted-foreground md:text-base">{siteContent.mapStory.subtitle}</p>
       </div>
 
       <div className="relative w-full space-y-3">

@@ -9,7 +9,7 @@ export function WhyZenith() {
       <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
         Authority, amenities, and investment clarity
       </h2>
-      <p className="mt-2 text-muted">
+      <p className="mt-2 text-muted-foreground">
         High-conviction buyers need fast visuals: what exists, what differentiates
         the land, and why execution quality matters.
       </p>
@@ -57,7 +57,7 @@ export function WhyZenith() {
 
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {bullets.map((point) => (
-          <li key={point} className="estate-card p-4 text-sm text-muted">
+          <li key={point} className="estate-card p-4 text-sm text-muted-foreground">
             <span className="text-foreground">{point}</span>
           </li>
         ))}

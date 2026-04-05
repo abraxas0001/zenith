@@ -1,4 +1,6 @@
-const flow = [
+import type { ReactNode } from "react";
+
+const flow: { title: string; description: ReactNode }[] = [
   {
     title: "Step 1 - Discovery Call",
     description:
@@ -6,8 +8,12 @@ const flow = [
   },
   {
     title: "Step 2 - Guided Site Visit",
-    description:
-      "Compare Buchenalli and Hallikhed on-ground with route, terrain, and access review.",
+    description: (
+      <>
+        Compare <span className="zenith-locale-name">Buchenalli</span> and{" "}
+        <span className="zenith-locale-name">Hallikhed</span> on-ground with route, terrain, and access review.
+      </>
+    ),
   },
   {
     title: "Step 3 - Due Diligence",
@@ -28,7 +34,7 @@ export function InvestmentFlow() {
       <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
         A smooth investor journey
       </h2>
-      <p className="mt-2 text-muted">
+      <p className="mt-2 text-muted-foreground">
         Clear steps, less friction, and transparent communication from inquiry to
         allotment.
       </p>
@@ -39,7 +45,7 @@ export function InvestmentFlow() {
             className="estate-card p-4"
           >
             <h3 className="font-semibold text-foreground">{item.title}</h3>
-            <p className="mt-1 text-sm text-muted">{item.description}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
           </article>
         ))}
       </div>

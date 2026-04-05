@@ -7,7 +7,7 @@ export function Brochures() {
       <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
         Brochures and Pitch Decks
       </h2>
-      <p className="mt-2 text-muted">
+      <p className="mt-2 text-muted-foreground">
         Open the original brochures used for property and NIMZ context.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">

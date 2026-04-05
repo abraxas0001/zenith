@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ZenithLocaleHeadline } from "@/components/brand/ZenithLocaleHeadline";
 import { MediaCover } from "@/components/ui/MediaCover";
 import { siteContent } from "@/data/siteContent";
 
@@ -10,9 +11,11 @@ export function PropertyStories() {
       <div className="flex items-end justify-between gap-2 px-0.5">
         <div>
           <p className="vintage-label text-[0.62rem] md:text-[0.68rem]">Live deals</p>
-          <h2 className="display-font text-lg font-semibold text-foreground md:text-2xl">
-            Buchenalli & Hallikhed
-          </h2>
+          <ZenithLocaleHeadline
+            left="Buchenalli"
+            right="Hallikhed"
+            className="text-lg md:text-2xl"
+          />
         </div>
         <Link href="/projects" className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-amber-200/90 hover:text-amber-100">
           All details

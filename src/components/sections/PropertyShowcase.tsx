@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ZenithLocaleHeadline } from "@/components/brand/ZenithLocaleHeadline";
 import { AdaptiveMediaGrid } from "@/components/ui/AdaptiveMediaGrid";
 import { BorderGlow } from "@/components/ui/BorderGlow";
 import { siteContent } from "@/data/siteContent";
@@ -21,10 +22,16 @@ export function PropertyShowcase() {
     <section id="properties" className="section-card p-4 md:p-8">
       <div>
         <p className="vintage-label">Group deal focus</p>
-        <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+        <ZenithLocaleHeadline
+          left="Buchenalli"
+          right="Hallikhed"
+          as="p"
+          className="mt-2 text-[clamp(1.15rem,3.2vw,1.75rem)]"
+        />
+        <h2 className="display-font mt-2 text-2xl font-semibold tracking-tight text-foreground md:mt-3 md:text-3xl">
           Featured projects, fully showcased on-site
         </h2>
-        <p className="mt-2 text-muted">
+        <p className="mt-2 text-muted-foreground">
           Swipe project cards, inspect visuals, and review location intelligence
           without leaving this page.
         </p>
@@ -43,7 +50,7 @@ export function PropertyShowcase() {
             <h3 className="display-font mt-2 text-2xl font-semibold text-foreground">
               {property.name}
             </h3>
-            <p className="mt-2 text-sm text-muted">{property.summary}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{property.summary}</p>
             <p className="mt-4 text-xs uppercase tracking-[0.12em] text-slate-300">Quoted price</p>
             <p className="text-lg font-bold text-foreground">{property.priceLabel}</p>
             <p className="estate-chip mt-3 inline-flex rounded-full px-3 py-2">

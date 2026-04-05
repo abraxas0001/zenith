@@ -6,40 +6,40 @@
 
 :root {
   --surface: #0b1424;
-  --muted: oklch(0.97 0 0);
+  --muted: #97a3bb;
   --brand: #d5b073;
-  --accent: oklch(0.97 0 0);
+  --accent: #4fa5ff;
   --accent-soft: #1b2f4f;
-  --border: oklch(0.922 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --border: rgba(168, 184, 217, 0.22);
+  --background: #050912;
+  --foreground: #e9edf8;
+  --card: #0b1424;
+  --card-foreground: #e9edf8;
+  --popover: #0b1424;
+  --popover-foreground: #e9edf8;
+  --primary: #d5b073;
+  --primary-foreground: #0f172a;
+  --secondary: rgba(36, 64, 105, 0.55);
+  --secondary-foreground: #eaf0ff;
+  --muted-foreground: #97a3bb;
+  --accent-foreground: #050912;
   --destructive: oklch(0.577 0.245 27.325);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --input: rgba(180, 201, 240, 0.25);
+  --ring: rgba(214, 224, 245, 0.45);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #0b1424;
+  --sidebar-foreground: #e9edf8;
+  --sidebar-primary: #d5b073;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: rgba(36, 64, 105, 0.55);
+  --sidebar-accent-foreground: #eaf0ff;
+  --sidebar-border: rgba(168, 184, 217, 0.22);
+  --sidebar-ring: rgba(214, 224, 245, 0.45);
 }
 
 @theme inline {
@@ -51,10 +51,10 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-border: var(--border);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-body);
   --font-mono: var(--font-body);
   --font-display: var(--font-display);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -91,17 +91,17 @@
 }
 
 body {
-  background-color: var(--background);
-  background-image: radial-gradient(circle at 15% 10%, rgba(47, 92, 175, 0.25), transparent 38%),
-    radial-gradient(circle at 85% 15%, rgba(164, 128, 70, 0.24), transparent 40%),
-    linear-gradient(180deg, #050912, #071221 45%, #050a13);
-  font-family: var(--font-body), serif;
+  background-color: transparent;
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.75;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--background);
 }
 
 ::selection {
@@ -113,7 +113,36 @@ h2,
 h3,
 .display-font {
   font-family: var(--font-display), "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Editorial typography layer (kept away from hero title spans) */
+.page-main :is(h1, h2, h3).display-font {
+  letter-spacing: -0.012em;
+  line-height: 1.16;
+  text-wrap: balance;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.32);
+}
+
+.page-main :is(h1, h2, h3).display-font::first-letter {
+  color: #e4be84;
+  font-size: 1.08em;
+}
+
+.page-main p,
+.page-main li {
+  text-wrap: pretty;
+}
+
+/* Reusable dramatic cursive accent for short words only */
+.editorial-script {
+  font-family: var(--font-zenith-script), cursive;
+  font-size: 1.16em;
+  font-weight: 400;
   letter-spacing: 0.01em;
+  color: #e6bf7e;
 }
 
 .site-header {
@@ -123,25 +152,221 @@ h3,
   backdrop-filter: blur(12px);
 }
 
-.brand-mark {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-weight: 600;
-  color: #f9fbff;
+/* Hero shader headline: don’t inherit global h1 Playfair / tight letter-spacing */
+.hero-shader-headline {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  line-height: 0.98;
 }
 
-.brand-mark span:first-child {
-  font-size: clamp(1.05rem, 4vw, 1.65rem);
+/* Neutral UI sans for gradient + italic lines (matches pre–DM Sans look on hero) */
+.font-hero-shader-sans {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+
+/* Hero wordmark container */
+.hero-banner-wordmark {
+  filter: drop-shadow(0 4px 28px rgba(0, 0, 0, 0.45));
+}
+
+.brand-mark {
+  display: block;
+  text-decoration: none;
+}
+
+/* Locale headlines (Buchenalli & Hallikhed): gold places + hero-style shimmer on & */
+@keyframes zenith-locale-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.zenith-locale-title {
+  font-family: var(--font-display), "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.zenith-locale-title__place {
+  background: linear-gradient(168deg, #fdf6e6 0%, #e8c468 38%, #b8893a 72%, #d4a85c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(212, 168, 92, 0.18));
+}
+
+.zenith-locale-title__amp {
+  display: inline-block;
+  font-family: var(--font-display), "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.02em;
+  margin: 0 0.04em;
+  vertical-align: 0.01em;
+  background-image: linear-gradient(135deg, #ffffff 0%, #06b6d4 28%, #f4d03f 62%, #ffffff 100%);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: zenith-locale-shimmer 10s linear infinite;
+}
+
+/* Inline place names in paragraphs (Zaheerabad, Buchenalli, Hallikhed, …) */
+.zenith-locale-name {
+  font-weight: 600;
+  white-space: nowrap;
+  background: linear-gradient(165deg, #fef3c7 0%, #eab308 48%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.15));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zenith-locale-title__amp {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
+
+/* ─── Header wordmark: minimal, clean, geometric ─── */
+.zenith-header-mark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 0.22em;
+}
+
+.zenith-header-mark__word {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-display), "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(0.88rem, 2.4vw, 1.12rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #eef1fa;
+}
+
+.zenith-header-mark__z {
+  font-size: 1.18em;
+  line-height: 0.92;
+  letter-spacing: 0.08em;
+  margin-right: 0.02em;
+  background: linear-gradient(165deg, #eedcb3 0%, #c9a24a 50%, #a07628 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgba(201, 162, 74, 0.15));
+}
+
+.zenith-header-mark__rest {
+  line-height: 0.92;
+}
+
+.zenith-header-mark__sub {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(0.36rem, 0.85vw, 0.44rem);
+  letter-spacing: 0.44em;
+  text-transform: uppercase;
+  color: rgba(201, 172, 118, 0.78);
+}
+
+/* ─── Hero lockup: SVG Z as structural anchor / foundation ─── */
+.zenith-hero-lockup {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  max-width: 100%;
   line-height: 1;
 }
 
-.brand-mark span:last-child {
-  font-size: 0.53rem;
-  letter-spacing: 0.2em;
-  color: var(--muted);
+.zenith-hero-lockup__row {
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  padding-bottom: 0.2rem;
+  border-bottom: 1.5px solid;
+  border-image: linear-gradient(
+    90deg,
+    rgba(201, 162, 74, 0.08) 0%,
+    #c9a24a 12%,
+    #dfc070 48%,
+    #bb9435 72%,
+    rgba(187, 148, 53, 0.1) 100%
+  ) 1;
+}
+
+.zenith-hero-lockup__z {
+  display: flex;
+  align-items: flex-end;
+  margin-right: -0.06rem;
+  margin-bottom: -0.2rem;
+  filter:
+    drop-shadow(0 1px 1px rgba(255, 250, 240, 0.1))
+    drop-shadow(0 3px 18px rgba(0, 0, 0, 0.55));
+  z-index: 2;
+}
+
+.zenith-hero-lockup__z .zenith-lockup__z-svg {
+  display: block;
+  width: auto;
+  height: clamp(3.2rem, 10vw, 5rem);
+  pointer-events: none;
+}
+
+.zenith-hero-lockup__enith {
+  font-family: var(--font-display), "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 4.2vw, 2.15rem);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 0.92;
+  font-feature-settings: "kern" 1;
+  color: #f6f2eb;
+  text-shadow:
+    0 2px 22px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.zenith-hero-lockup__estates {
+  display: block;
+  margin-top: 0.55em;
+  text-align: right;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.48rem, 1.45vw, 0.72rem);
+  text-transform: uppercase;
+  letter-spacing: 0.38em;
+  line-height: 1.35;
+  color: rgba(205, 175, 128, 0.92);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+
+@keyframes navLinkShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
 }
 
 .nav-links {
@@ -152,17 +377,40 @@ h3,
 }
 
 .nav-link {
-  color: var(--muted);
-  letter-spacing: 0.06em;
+  font-family: var(--font-body), system-ui, sans-serif;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 0.66rem;
-  padding: 0.4rem 0.5rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 0.45rem 0.55rem;
   border-radius: 999px;
+  transition:
+    background 200ms ease,
+    box-shadow 200ms ease,
+    filter 200ms ease;
 }
 
-.nav-link:hover {
-  color: #f2f6ff;
-  background: rgba(115, 135, 178, 0.18);
+.nav-link--shimmer {
+  background-image: linear-gradient(
+    135deg,
+    #fffef8 0%,
+    #f4e4c4 18%,
+    #06b6d4 42%,
+    #f4d03f 58%,
+    #fefce8 82%,
+    #fffef8 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: url(#site-nav-text-glow);
+  animation: navLinkShimmer 9s linear infinite;
+}
+
+.nav-link--shimmer:hover {
+  box-shadow: 0 0 22px rgba(244, 208, 63, 0.22);
+  filter: url(#site-nav-text-glow) brightness(1.14);
 }
 
 .section-card {
@@ -268,19 +516,42 @@ h3,
 
 .vintage-label {
   text-transform: uppercase;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   font-size: 0.7rem;
   font-weight: 600;
   color: #e4be84;
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 0 14px rgba(228, 190, 132, 0.15);
+}
+
+.vintage-label::after {
+  content: "";
+  display: block;
+  margin-top: 0.22rem;
+  height: 1px;
+  width: clamp(2rem, 24%, 3.6rem);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(228, 190, 132, 0.92), rgba(228, 190, 132, 0));
 }
 
 .accent-link {
   color: #f3c97f;
   font-weight: 600;
+  text-decoration: none;
+  background-image: linear-gradient(120deg, #fef3c7 0%, #f3c97f 42%, #d5b073 75%, #fef3c7 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition:
+    background-position 220ms ease,
+    filter 220ms ease;
 }
 
 .accent-link:hover {
-  color: #ffe1ab;
+  background-position: 100% 0;
+  filter: brightness(1.08);
 }
 
 .gradient-accent {
@@ -545,6 +816,11 @@ h3,
   .hero-orb {
     animation: none;
   }
+
+  .nav-link--shimmer {
+    animation: none;
+    background-position: 50% 50%;
+  }
 }
 
 @media (min-width: 768px) {
@@ -627,7 +903,8 @@ h3,
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  /* Readable secondary copy on dark chrome (was ~0.708; bump for contrast) */
+  --muted-foreground: oklch(0.82 0.02 264);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
@@ -653,10 +930,10 @@ h3,
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
-    @apply font-sans;
+    @apply min-h-full bg-background font-sans;
+  }
+  body {
+    @apply min-h-full bg-transparent text-foreground;
   }
 }

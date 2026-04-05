@@ -22,7 +22,7 @@ export function ProofProjects() {
       <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
         Visual portfolio and trust markers
       </h2>
-      <p className="mt-2 text-muted">
+      <p className="mt-2 text-muted-foreground">
         Social proof designed for mobile scanning: visuals, references, and client confidence indicators.
       </p>
 

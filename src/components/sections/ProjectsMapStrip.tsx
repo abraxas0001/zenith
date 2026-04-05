@@ -1,3 +1,4 @@
+import { ZenithLocaleHeadline } from "@/components/brand/ZenithLocaleHeadline";
 import { EmbeddedGoogleMap } from "@/components/ui/EmbeddedGoogleMap";
 import { siteContent } from "@/data/siteContent";
 
@@ -6,10 +7,15 @@ export function ProjectsMapStrip() {
     <section className="w-full space-y-4" aria-label="Property locations on Google Maps">
       <div>
         <p className="vintage-label text-[0.62rem]">Live maps</p>
-        <h2 className="display-font mt-2 text-xl font-semibold text-foreground md:text-2xl">
-          Pin locations — Buchenalli & Hallikhed
-        </h2>
-        <p className="mt-1 max-w-2xl text-sm text-muted">
+        <p className="mt-2 font-hero-shader-sans text-[0.62rem] font-medium uppercase tracking-[0.22em] text-white/55">
+          Pin locations
+        </p>
+        <ZenithLocaleHeadline
+          left="Buchenalli"
+          right="Hallikhed"
+          className="mt-1 text-xl md:text-2xl"
+        />
+        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
           Same embeds as each property page. Zoom and satellite work inside the frame.
         </p>
       </div>

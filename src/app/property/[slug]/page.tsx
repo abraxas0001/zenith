@@ -104,12 +104,12 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
             <h1 className="display-font mt-3 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               {property.name}
             </h1>
-            <p className="mt-3 max-w-2xl text-muted">
+            <p className="mt-3 max-w-2xl text-muted-foreground">
               {property.summary}
             </p>
           </div>
           <div className="estate-card p-4">
-            <p className="vintage-label text-xs text-muted">
+            <p className="vintage-label text-xs">
               Quoted price
             </p>
             <p className="mt-2 text-2xl font-semibold text-foreground">
@@ -120,11 +120,11 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
             </p>
           </div>
         </div>
-        <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-muted">
+        <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           <Link href="/projects" className="accent-link">
             Back to projects
           </Link>
-          <span className="text-muted">/</span>
+          <span className="text-muted-foreground">/</span>
           <Link href="/#contact" className="accent-link">
             Schedule a site visit
           </Link>
@@ -135,7 +135,7 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
         <article className="section-card p-6">
           <p className="vintage-label">Key facts</p>
           <h2 className="display-font mt-3 text-lg font-semibold text-foreground">Highlights</h2>
-          <div className="mt-4 space-y-3 text-sm text-muted">
+          <div className="mt-4 space-y-3 text-sm text-muted-foreground">
             <p>
               <span className="font-semibold text-foreground">Ideal for:</span>{" "}
               {property.idealFor}
@@ -157,7 +157,7 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
           <h2 className="display-font mt-3 text-lg font-semibold text-foreground">
             Investment highlights
           </h2>
-          <ul className="mt-4 space-y-2 text-sm text-muted">
+          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
             {property.investmentNotes.map((note) => (
               <li key={note}>
                 <span className="text-foreground">- {note}</span>
@@ -173,7 +173,7 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
           <h2 className="display-font mt-3 text-lg font-semibold text-foreground">
             Key distances (approx.)
           </h2>
-          <p className="mt-2 text-xs text-muted">
+          <p className="mt-2 text-xs text-muted-foreground">
             Indicative road distances for orientation; verify on map and site visit.{" "}
             <Link href="/nimz" className="accent-link">
               Full NIMZ context
@@ -181,7 +181,7 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
           </p>
           <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
             <table className="w-full min-w-[260px] text-left text-sm">
-              <thead className="border-b border-white/10 bg-black/20 text-xs uppercase tracking-wide text-muted">
+              <thead className="border-b border-white/10 bg-black/20 text-xs uppercase tracking-wide text-muted-foreground">
                 <tr>
                   <th scope="col" className="px-3 py-2 font-medium">
                     Place
@@ -193,7 +193,7 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
               </thead>
               <tbody>
                 {nimzContent.buchenalliDistances.map((row) => (
-                  <tr key={row.label} className="border-b border-white/5 text-muted">
+                  <tr key={row.label} className="border-b border-white/5 text-muted-foreground">
                     <td className="px-3 py-2.5 text-foreground">{row.label}</td>
                     <td className="px-3 py-2.5 font-semibold text-foreground">{row.km}</td>
                   </tr>
@@ -210,7 +210,7 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
           <h2 className="display-font mt-3 text-lg font-semibold text-foreground">
             Location highlights
           </h2>
-          <ul className="mt-4 space-y-2 text-sm text-muted">
+          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
             {property.highlights.map((highlight) => (
               <li key={highlight}>
                 <span className="text-foreground">- {highlight}</span>
@@ -224,7 +224,7 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
             <h2 className="display-font mt-3 text-lg font-semibold text-foreground">
               Nearby industry anchors
             </h2>
-            <ul className="mt-4 space-y-2 text-sm text-muted">
+            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               {property.nearbyIndustries.map((industry) => (
                 <li key={industry}>
                   <span className="text-foreground">- {industry}</span>
@@ -238,7 +238,7 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
             <h2 className="display-font mt-3 text-lg font-semibold text-foreground">
               Best use cases
             </h2>
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 text-sm text-muted-foreground">
               {property.idealFor}
             </p>
           </article>
@@ -251,7 +251,7 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
           <h2 className="display-font mt-2 text-xl font-semibold text-foreground md:text-2xl">
             On the map
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-muted">
+          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
             Pinch, zoom, and switch to satellite in the corner — same area as site visits.
           </p>
         </div>
@@ -273,7 +273,7 @@ export default async function PropertyDetailPage({ params }: PropertyPageProps) 
         <h2 className="display-font mt-3 text-lg font-semibold text-foreground md:text-xl">
           {isClipsOnlySiteMedia ? "Clips" : "Photos & clips"}
         </h2>
-        <p className="mt-2 text-sm text-muted">
+        <p className="mt-2 text-sm text-muted-foreground">
           {isClipsOnlySiteMedia
             ? "This section is clips-only for Buchenalli at your request. Use Drive for full folder media."
             : "Pics and walkthrough clips load in-page. Use Drive for the full original folder (high-res and extras)."}

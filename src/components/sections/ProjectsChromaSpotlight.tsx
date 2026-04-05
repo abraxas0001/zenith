@@ -19,7 +19,7 @@ export function ProjectsChromaSpotlight() {
         <h2 className="display-font text-lg font-semibold text-foreground md:text-xl">
           Project sites in focus
         </h2>
-        <p className="text-xs text-muted md:text-sm">
+        <p className="text-xs text-muted-foreground md:text-sm">
           Hover for emphasis, click to open details.
         </p>
       </div>

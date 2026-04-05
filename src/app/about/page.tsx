@@ -22,21 +22,21 @@ export default function AboutPage() {
         <h1 className="display-font mt-3 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
           {about.headline}
         </h1>
-        <p className="mt-3 max-w-3xl text-muted">{about.summary}</p>
+        <p className="mt-3 max-w-3xl text-muted-foreground">{about.summary}</p>
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
         <article className="section-card p-4 md:p-6">
           <p className="vintage-label">Vision</p>
-          <p className="mt-3 text-sm text-muted">{about.vision}</p>
+          <p className="mt-3 text-sm text-muted-foreground">{about.vision}</p>
         </article>
         <article className="section-card p-4 md:p-6">
           <p className="vintage-label">Mission</p>
-          <p className="mt-3 text-sm text-muted">{about.mission}</p>
+          <p className="mt-3 text-sm text-muted-foreground">{about.mission}</p>
         </article>
       </section>
 
-      <p className="text-center text-sm text-muted">
+      <p className="text-center text-sm text-muted-foreground">
         <Link href="/nimz" className="accent-link">
           NIMZ investment context →
         </Link>
@@ -48,7 +48,7 @@ export default function AboutPage() {
             <h2 className="text-lg font-semibold text-foreground">
               {pillar.title}
             </h2>
-            <p className="mt-2 text-sm text-muted">{pillar.description}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{pillar.description}</p>
           </article>
         ))}
       </section>
@@ -70,7 +70,7 @@ export default function AboutPage() {
                 <p className="text-sm font-semibold text-foreground">
                   {step.title}
                 </p>
-                <p className="text-sm text-muted">{step.description}</p>
+                <p className="text-sm text-muted-foreground">{step.description}</p>
               </div>
             </li>
           ))}
@@ -82,7 +82,7 @@ export default function AboutPage() {
         <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight text-foreground">
           Due diligence focus
         </h2>
-        <ul className="mt-4 space-y-2 text-sm text-muted">
+        <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
           {about.diligence.map((item) => (
             <li key={item}>
               <span className="text-foreground">- {item}</span>

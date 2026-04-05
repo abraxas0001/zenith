@@ -7,7 +7,7 @@ export function Opportunity() {
       <h2 className="display-font mt-3 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
         {siteContent.opportunity.title}
       </h2>
-      <p className="mt-2 text-muted">
+      <p className="mt-2 text-muted-foreground">
         The core demand story is backed by connectivity, industrial expansion,
         and long-term residential/farm demand trends.
       </p>
@@ -15,7 +15,7 @@ export function Opportunity() {
         {siteContent.opportunity.points.map((point, index) => (
           <article
             key={point}
-            className="estate-card p-5 text-sm text-muted md:text-base"
+            className="estate-card p-5 text-sm text-muted-foreground md:text-base"
           >
             <p className="vintage-label mb-2 text-xs">
               0{index + 1}

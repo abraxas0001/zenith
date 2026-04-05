@@ -16,11 +16,13 @@ export function DeliveredProjectsSection() {
         <h2 className="display-font mt-2 text-2xl font-semibold text-foreground md:text-3xl">
           Completed reference sites
         </h2>
-        <p className="mt-2 max-w-3xl text-sm text-muted md:text-base">
+        <p className="mt-2 max-w-3xl text-sm text-muted-foreground md:text-base">
           Documented handovers from earlier tranches — for diligence on how we shoot, clip, and describe delivered land.
           These are{" "}
-          <span className="font-semibold text-foreground">not</span> the active Buchenalli or Hallikhed group-deal
-          listings.
+          <span className="font-semibold text-foreground">not</span> the active group-deal listings (
+          <span className="zenith-locale-name">Buchenalli</span> /{" "}
+          <span className="zenith-locale-name">Hallikhed</span>
+          ).
         </p>
       </div>
 
@@ -44,7 +46,7 @@ export function DeliveredProjectsSection() {
             </div>
             <div>
               <h3 className="display-font text-xl font-semibold text-foreground md:text-2xl">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">{p.summary}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">{p.summary}</p>
               <ul className="mt-4 space-y-2 text-sm text-slate-200">
                 {p.highlights.map((h) => (
                   <li key={h} className="flex gap-2">

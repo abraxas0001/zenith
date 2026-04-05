@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ConnectivityPage() {
   return (
     <main className="page-main mx-auto w-full max-w-[min(100vw,1600px)] space-y-6 px-4 py-6 sm:px-6 md:px-8 md:py-10">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <Link href="/" className="accent-link">
           ← Home
         </Link>

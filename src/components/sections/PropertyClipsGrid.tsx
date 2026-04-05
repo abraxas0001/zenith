@@ -10,7 +10,7 @@ type PropertyClipsGridProps = {
 export function PropertyClipsGrid({ clips, poster }: PropertyClipsGridProps) {
   if (clips.length === 0) {
     return (
-      <p className="text-sm text-muted">No clips are configured for this property yet.</p>
+      <p className="text-sm text-muted-foreground">No clips are configured for this property yet.</p>
     );
   }
 
