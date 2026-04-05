@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { Cinzel, Libre_Baskerville } from "next/font/google";
+import { Cinzel, Libre_Baskerville, Geist } from "next/font/google";
 import { Compass, FileText, Home, Info, Mail, MapPinned } from "lucide-react";
 import Link from "next/link";
 import { AnalyticsAndHeatmap } from "@/components/infra/AnalyticsAndHeatmap";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const cinzel = Cinzel({
   variable: "--font-display",
@@ -70,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cinzel.variable} ${libre.variable} h-full antialiased`}
+      className={cn("h-full", "antialiased", cinzel.variable, libre.variable, "font-sans", geist.variable)}
       data-scroll-behavior="smooth"
     >
       {/* suppressHydrationWarning: extensions (e.g. Grammarly) inject attributes on <body> before React hydrates */}
